@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW M5 F90 у Москва-Сити</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #1a2a40, #4a6b8c 60%, #e0c8a8); /* Вечернее небо */
+            height: 100vh;
+            position: relative;
+            font-family: sans-serif;
+        }
+        .moon {
+            width: 60px;
+            height: 60px;
+            background: #fdf5e6;
+            border-radius: 50%;
+            position: absolute;
+            top: 40px;
+            right: 150px;
+            box-shadow: 0 0 30px #fdf5e6;
+        }
+        .city {
+            position: absolute;
+            bottom: 120px;
+            width: 100%;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 15px;
+            z-index: 1;
+        }
+
+        .building {
+            background: linear-gradient(to right, #1c2833, #2c3e50, #1c2833);
+            border-radius: 5px 5px 0 0;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 0 15px rgba(0,0,0,0.5);
+            position: relative;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent,
+                transparent 10px,
+                rgba(255, 235, 150, 0.4) 10px,
+                rgba(255, 235, 150, 0.4) 12px
+            );
+            background-size: 15px 100%;
+        }
+        .tower-1 {
+            width: 60px;
+            height: 350px;
+            clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+            z-index: 2;
+        }
+        .tower-1::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 25px;
+            width: 10px;
+            height: 40px;
+            background: #a0b0c0;
+        }
+        .tower-2 {
+            width: 80px;
+            height: 280px;
+            border-radius: 20px 20px 0 0;
+        }
+        .tower-3 {
+            width: 70px;
+            height: 300px;
+            background-image: repeating-linear-gradient(
+                -45deg,
+                #1c2833,
+                #1c2833 10px,
+                #2c3e50 10px,
+                #2c3e50 20px
+            );
+        }
+        .tower-4 {
+            width: 70px;
+            height: 250px;
+        }
+        .road {
+            width: 100%;
+            height: 120px;
+            background: #222;
+            position: absolute;
+            bottom: 0;
+            border-top: 3px solid #e0e0e0;
+            z-index: 10;
+        }
+
+        .road::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 6px;
+            background: repeating-linear-gradient(
+                to right, 
+                #fff 0, 
+                #fff 40px, 
+                transparent 40px, 
+                transparent 80px
+            );
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .car {
+            width: 200px;
+            height: 50px;
+            background: #1E3A8A;
+            position: absolute;
+            bottom: 80px;
+            left: 0;
+            border-radius: 10px 25px 5px 5px;
+            z-index: 20;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            animation: drive 4s cubic-bezier(0.3, 0.9, 0.4, 1) forwards;
+        }
+        .car::before {
+            content: '';
+            position: absolute;
+            width: 105px;
+            height: 38px;
+            background: #111;
+            top: -28px;
+            left: 35px;
+            border-radius: 15px 25px 0 0;
+            border: 3px solid #1E3A8A;
+            border-bottom: none;
+            box-shadow: inset 0 0 5px rgba(255,255,255,0.2);
+        }
+        .window-trim {
+            position: absolute;
+            width: 95px;
+            height: 30px;
+            border-top: 2px solid #a0a0a0;
+            border-right: 2px solid #a0a0a0;
+            border-radius: 12px 22px 0 0;
+            top: -26px;
+            left: 40px;
+            z-index: 25;
+        }
+        .grille {
+            position: absolute;
+            right: 2px;
+            top: 20px;
+            width: 22px;
+            height: 14px;
+            background: #000;
+            border-radius: 3px 8px 8px 3px;
+            border-left: 2px solid #a0a0a0;
+            z-index: 25;
+        }
+        .headlight {
+            position: absolute;
+            right: 25px;
+            top: 18px;
+            width: 10px;
+            height: 6px;
+            background: #fff;
+            border-radius: 2px;
+            box-shadow: 0 0 10px #fff, 0 0 20px #aaddff;
+            z-index: 25;
+        }
+        .mirror {
+            position: absolute;
+            top: -15px;
+            left: 115px;
+            width: 12px;
+            height: 8px;
+            background: #1E3A8A;
+            border-radius: 3px 5px 5px 3px;
+            border-left: 2px solid #000;
+            z-index: 30;
+        }
+        .wheel {
+            position: absolute;
+            width: 46px;
+            height: 46px;
+            background: #111;
+            border-radius: 50%;
+            bottom: -22px;
+            border: 3px solid #333;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.6);
+            animation: spin 0.3s linear infinite;
+            z-index: 25;
+        }
+        .wheel::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: conic-gradient(#888 0deg 20deg, #ccc 20deg 40deg, #888 40deg 60deg, #ccc 60deg 80deg, #888 80deg 100deg, #ccc 100deg 120deg, #888 120deg 140deg, #ccc 140deg 160deg, #888 160deg 180deg, #ccc 180deg 200deg, #888 200deg 220deg, #ccc 220deg 240deg, #888 240deg 260deg, #ccc 260deg 280deg, #888 280deg 300deg, #ccc 300deg 320deg, #888 320deg 340deg, #ccc 340deg 360deg);
+            border-radius: 50%;
+            top: 5px;
+            left: 5px;
+            border: 2px solid #222;
+        }
+        .wheel::before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 15px;
+            background: #0044ff;
+            top: 15px;
+            left: 16px;
+            z-index: 2;
+            border-radius: 2px;
+        }
+
+        .front-wheel { right: 25px; }
+        .back-wheel { left: 25px; }
+        @keyframes drive {
+            0% {
+                transform: translateX(-250px);
+            }
+            100% {
+                transform: translateX(calc(100vw - 250px)); 
+            }
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="moon"></div>
+    <div class="city">
+        <div class="building tower-4"></div>
+        <div class="building tower-3"></div>
+        <div class="building tower-1"></div>
+        <div class="building tower-2"></div>
+        <div class="building tower-4"></div>
+    </div>
+    <div class="road"></div>
+    <div class="car">
+        <div class="window-trim"></div>
+        <div class="mirror"></div>
+        <div class="headlight"></div>
+        <div class="grille"></div>
+        <div class="wheel back-wheel"></div>
+        <div class="wheel front-wheel"></div>
+    </div>
+</body>
+</html>
